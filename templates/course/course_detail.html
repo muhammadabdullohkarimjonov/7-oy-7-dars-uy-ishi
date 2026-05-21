@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="card shadow p-4">
+
+        <h1 class="text-primary">{{ course.title }}</h1>
+
+        <p class="mt-3">{{ course.description }}</p>
+
+        <h4 class="text-success">
+            Narxi: {{ course.price }} so'm
+        </h4>
+
+        <hr>
+
+        <h3>Talabalar</h3>
+
+        {% for student in students %}
+
+        <div class="card mb-3">
+            <div class="card-body">
+
+                <h5>{{ student.full_name }}</h5>
+
+                <p>
+                    Tug'ilgan yil:
+                    {{ student.birth_year }}
+                </p>
+
+                <p>
+                    Telefon:
+                    {{ student.phone_number }}
+                </p>
+
+            </div>
+        </div>
+
+        {% empty %}
+
+        <div class="alert alert-warning">
+            Bu kursda talabalar yo'q
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock content %}
